@@ -52,6 +52,11 @@ def generate_launch_description():
         default_value=ros_control_config,
         description="Ros control config path",
     )
+    declare_gait_file = DeclareLaunchArgument(
+        "gait_file",
+        default_value=gait_config,
+        description="CHAMP gait parameter file",
+    )
     declare_gazebo_world = DeclareLaunchArgument(
         "world", default_value=default_world_path, description="Gazebo world name"
     )
@@ -121,7 +126,7 @@ def generate_launch_description():
             {"urdf": description_command},
             joints_config,
             links_config,
-            gait_config,
+            LaunchConfiguration("gait_file"),
             {"hardware_connected": False},
             {"close_loop_odom": True},
         ],
@@ -143,7 +148,7 @@ def generate_launch_description():
             {"urdf": description_command},
             joints_config,
             links_config,
-            gait_config,
+            LaunchConfiguration("gait_file"),
         ],
     )
 
@@ -338,6 +343,7 @@ def generate_launch_description():
             declare_robot_name,
             declare_lite,
             declare_ros_control_file,
+            declare_gait_file,
             declare_gazebo_world,
             declare_gui,
             declare_world_init_x,
